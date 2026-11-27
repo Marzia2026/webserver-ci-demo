@@ -1,0 +1,21 @@
+name: Webserver Config Check
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+jobs:
+  validate-config:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: List files and show brief info
+        run: |
+          pwd
+          ls -la
+          ls -la config scripts
+      - name: Make verification script executable
+        run: chmod +x scripts/check-config.sh
+      - name: Run configuration check script
+        run: ./scripts/check-config.sh
